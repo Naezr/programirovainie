@@ -1,15 +1,10 @@
-.PHONY: runlab clean
-
-ARGS = -Wall -Wextra
+.PHONY: run
 
 all: bin/lab
 
-bin/lab: $(wildcard src/*.cpp)
+bin/lab: src/lab.cpp
 	@mkdir -p $(@D)
-	g++ $(ARGS) $^ -o $@
+	g++ $^ -o $@
 
-runlab: bin/lab
+run: bin/lab
 	./$<
-
-clean:
-	rm bin/lab
